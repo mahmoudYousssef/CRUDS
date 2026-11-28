@@ -40,24 +40,27 @@ submit.onclick = function () {
     discount: discount.value,
     total: total.innerHTML,
   };
-  if (mood === "create") {
-    if (newProduct.count > 1) {
-      for (let i = 0; i < newProduct.count; i++) {
+  if (title.value != "" && price.value != "" && category.value != "") {
+    if (mood === "create") {
+      if (newProduct.count > 1) {
+        for (let i = 0; i < newProduct.count; i++) {
+          dataProduct.push(newProduct);
+        }
+      } else {
         dataProduct.push(newProduct);
       }
     } else {
-      dataProduct.push(newProduct);
+      dataProduct[temp] = newProduct;
+      mood = "create";
+      submit.innerHTML = "Create";
+      count.style.display = "block";
     }
-  } else {
-    dataProduct[temp] = newProduct;
-    mood = "create";
-    submit.innerHTML = "Create";
-    count.style.display = "block";
+  clearDara();
+
   }
 
   // save localStorage
   localStorage.setItem("product", JSON.stringify(dataProduct));
-  clearDara();
   showData();
 };
 
@@ -81,7 +84,7 @@ function showData() {
     table += `
     
     <tr>
-            <td>${i}</td>
+            <td>${i+1}</td>
             <td>${dataProduct[i].title} </td>
             <td>${dataProduct[i].price} </td>
             <td>${dataProduct[i].taxes} </td>
@@ -149,12 +152,11 @@ function updateData(i) {
 let searchMood = "title";
 
 function getSearchMood(id) {
-  
   let search = document.getElementById("search");
   if (id == "searchTitle") {
     searchMood = "title";
   } else {
-    searchMood = "category"; 
+    searchMood = "category";
   }
   search.placeholder = "Search By " + searchMood;
 
@@ -211,4 +213,3 @@ function searchData(value) {
   }
   document.getElementById("tbody").innerHTML = table;
 }
-// Clean data
