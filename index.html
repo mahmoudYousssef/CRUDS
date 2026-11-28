@@ -33,11 +33,11 @@
 
       <div class="outputs">
         <div class="searchBlock">
-          <input type="text" name="Search" id="Search" placeholder="Search" />
+          <input onkeyup="searchData(this.value)" type="text" id="search" placeholder="Search" />
 
           <div class="btnSearch">
-            <button id="SearchTitle">Search By Tittle</button>
-            <button id="SearchCategory">Search By categoray</button>
+            <button onclick="getSearchMood(this.id)" id="searchTitle">Search By Title</button>
+            <button onclick="getSearchMood(this.id)" id="searchCategory">Search By categoray</button>
           </div>
         </div>
       </div>

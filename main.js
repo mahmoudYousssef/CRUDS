@@ -31,12 +31,12 @@ if (localStorage.product != null) {
 
 submit.onclick = function () {
   let newProduct = {
-    title: title.value,
+    title: title.value.toLowerCase(),
     price: price.value,
     taxes: taxes.value,
     ads: ads.value,
     count: count.value,
-    category: category.value,
+    category: category.value.toLowerCase(),
     discount: discount.value,
     total: total.innerHTML,
   };
@@ -75,7 +75,7 @@ function clearDara() {
 
 // read
 function showData() {
-  getTotal()
+  getTotal();
   let table = "";
   for (let i = 0; i < dataProduct.length; i++) {
     table += `
@@ -142,9 +142,73 @@ function updateData(i) {
   mood = "update";
   temp = i;
 
-  scroll({top:0,
-    behavior:"smooth" 
-  })
+  scroll({ top: 0, behavior: "smooth" });
 }
 // search
+
+let searchMood = "title";
+
+function getSearchMood(id) {
+  
+  let search = document.getElementById("search");
+  if (id == "searchTitle") {
+    searchMood = "title";
+  } else {
+    searchMood = "category"; 
+  }
+  search.placeholder = "Search By " + searchMood;
+
+  search.focus();
+  search.value = "";
+  showData();
+}
+function searchData(value) {
+  let table = "";
+  if (searchMood == "title") {
+    for (let i = 0; i < dataProduct.length; i++) {
+      if (dataProduct[i].title.includes(value.toLowerCase())) {
+        table += `
+    
+    <tr>
+            <td>${i}</td>
+            <td>${dataProduct[i].title} </td>
+            <td>${dataProduct[i].price} </td>
+            <td>${dataProduct[i].taxes} </td>
+            <td>${dataProduct[i].ads} </td>
+            <td>${dataProduct[i].discount} </td>
+            <td>${dataProduct[i].total} </td>
+            <td>${dataProduct[i].category} </td>
+            <td><button onclick='updateData(${i})' id="update">update</button></td>
+            <td><button onclick='deletData(${i})' id="delete">delete</button></td>
+          </tr>
+    
+    
+    `;
+      }
+    }
+  } else {
+    for (let i = 0; i < dataProduct.length; i++) {
+      if (dataProduct[i].category.includes(value.toLowerCase())) {
+        table += `
+    
+    <tr>
+            <td>${i}</td>
+            <td>${dataProduct[i].title} </td>
+            <td>${dataProduct[i].price} </td>
+            <td>${dataProduct[i].taxes} </td>
+            <td>${dataProduct[i].ads} </td>
+            <td>${dataProduct[i].discount} </td>
+            <td>${dataProduct[i].total} </td>
+            <td>${dataProduct[i].category} </td>
+            <td><button onClick='updateData(${i})' id="update">update</button></td>
+            <td><button onClick='deletData(${i})' id="delete">delete</button></td>
+          </tr>
+    
+    
+    `;
+      }
+    }
+  }
+  document.getElementById("tbody").innerHTML = table;
+}
 // Clean data
